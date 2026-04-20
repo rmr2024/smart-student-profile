@@ -1,0 +1,12 @@
+{
+  "name": "Aryan Mehta",
+  "studentId": "CS2024-0042",
+  "email": "aryan.mehta@university.edu",
+  "phone": "+91 98765 43210",
+  "department": "Computer Science & Engineering",
+  "year": "3rd Year",
+  "gpa": "9.2 / 10",
+  "skills": ["React", "Node.js", "Python", "Machine Learning"],
+  "bio": "Passionate about building impactful software. Research intern at AI Lab.",
+  "avatar": ""
+}
