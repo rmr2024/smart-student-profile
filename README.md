@@ -1,78 +1,62 @@
-# SmartProfile - Student Profile Manager
+# SmartProfile: Student Profile Manager
 
-A premium, Apple-inspired student profile management application with a sleek, modern UI.
+A single-page application for viewing and editing a student profile, with a minimal, Apple-inspired interface. A React frontend talks to an Express API that stores the profile as JSON.
 
-## 🎨 Features
+## Features
 
-- **Apple-Inspired Design**: Clean whites, deep charcoal typography, generous whitespace
-- **Smooth Animations**: Framer Motion powered transitions and interactions
-- **Real-time Updates**: Instant profile editing with persistent storage
-- **Responsive UI**: Beautiful on all screen sizes
-- **Loading States**: Skeleton loaders for optimal UX
+- **Profile card:** name, student ID, contact details, department, year, GPA, skills and biography.
+- **Inline editing:** edit any field and save; changes persist on the server.
+- **Validation:** required fields and email format are checked, with inline error messages.
+- **Feedback:** loading skeletons while data loads and notifications on success or failure.
+- **Responsive layout** with animated transitions between views.
 
-## 🚀 Quick Start
+## Technology
 
-### Prerequisites
+| Layer | Technology |
+|---|---|
+| Frontend | React 18, Vite, Tailwind CSS, Framer Motion, Lucide icon set |
+| Backend | Node.js, Express, CORS |
+| Storage | JSON file (`backend/data/student.json`) |
 
-- Node.js 18+
-- npm or yarn
+## Prerequisites
 
-### Installation & Setup
+- Node.js 18 or later, with npm
 
-1. **Clone the repository**
-```bash
-git clone <your-repo-url>
-cd smart-student-profile
-```
+## Getting started
 
-2. **Backend Setup**
-```bash
-cd backend
-npm install
-npm run dev
-```
-Backend runs on `http://localhost:5000`
+1. Clone the repository:
 
-3. **Frontend Setup** (in a new terminal)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs on `http://localhost:5173`
+   ```bash
+   git clone https://github.com/rmr2024/smart-student-profile.git
+   cd smart-student-profile
+   ```
 
-4. **Open your browser**
-Navigate to `http://localhost:5173`
+2. Start the backend:
 
-## 📁 Project Structure
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
 
-```
-smart-student-profile/
-├── backend/
-│   ├── server.js              # Express API server
-│   ├── data/student.json      # Student data storage
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── ProfileCard.jsx    # Profile display component
-│   │   │   ├── EditForm.jsx       # Profile editing form
-│   │   │   ├── StatBadge.jsx      # Stat display component
-│   │   │   └── ui/                # UI component library
-│   │   ├── App.jsx                # Main app component
-│   │   ├── main.jsx               # React entry point
-│   │   └── index.css              # Global styles
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
-```
+   The API runs at `http://localhost:5000`.
 
-## 🔌 API Endpoints
+3. In a second terminal, start the frontend:
 
-### GET `/api/student`
-Fetch current student profile data
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
-**Response:**
+4. Open `http://localhost:5173`.
+
+## API reference
+
+### `GET /api/student`
+
+Returns the current student profile.
+
 ```json
 {
   "name": "Aryan Mehta",
@@ -83,97 +67,61 @@ Fetch current student profile data
   "year": "3rd Year",
   "gpa": "9.2 / 10",
   "skills": ["React", "Node.js", "Python", "Machine Learning"],
-  "bio": "Passionate about building impactful software. Research intern at AI Lab.",
+  "bio": "Passionate about building impactful software.",
   "avatar": ""
 }
 ```
 
-### PUT `/api/student`
-Update student profile data
+### `PUT /api/student`
 
-**Request Body:** Same structure as GET response
+Updates the profile. The request body has the same structure as the `GET` response.
 
-**Response:**
 ```json
 {
   "success": true,
-  "data": { /* updated student object */ }
+  "data": { }
 }
 ```
 
-## 🎨 Design System
+## Scripts
 
-### Colors
-- Background: `#f9f9f9`
-- Surface: `#ffffff`
-- Text Primary: `#1a1a1a`
-- Text Muted: `#6b6b6b`
-- Accent: `#000000`
-- Border: `#e5e5e5`
+| Location | Command | Description |
+|---|---|---|
+| `backend` | `npm start` | Start the server |
+| `backend` | `npm run dev` | Start the server with automatic restart (nodemon) |
+| `frontend` | `npm run dev` | Start the Vite development server |
+| `frontend` | `npm run build` | Build for production |
+| `frontend` | `npm run preview` | Preview the production build |
 
-### Typography
-- Font: Plus Jakarta Sans / Geist
-- Smooth antialiasing for crisp text rendering
+## Project structure
 
-### Components
-- Rounded corners: 16px
-- Subtle shadows: `0 2px 40px rgba(0,0,0,0.06)`
-- Smooth transitions: 0.2s ease
+```
+backend/
+  server.js             Express API
+  data/student.json     Profile storage
+frontend/src/
+  App.jsx               Application shell
+  components/
+    ProfileCard.jsx     Profile display
+    EditForm.jsx        Profile editing form
+    StatBadge.jsx       Statistic display
+    ui/                 Shared UI components
+```
 
-## 🛠️ Tech Stack
+## Design
 
-### Backend
-- Node.js + Express
-- File-based JSON storage
-- CORS enabled
+| Token | Value |
+|---|---|
+| Background | `#f9f9f9` |
+| Surface | `#ffffff` |
+| Primary text | `#1a1a1a` |
+| Muted text | `#6b6b6b` |
+| Border | `#e5e5e5` |
+| Corner radius | 16 px |
+| Shadow | `0 2px 40px rgba(0,0,0,0.06)` |
 
-### Frontend
-- React 18
-- Vite (build tool)
-- Framer Motion (animations)
-- Tailwind CSS (utility classes)
-- Lucide React (icons)
-- Custom UI component library
+Typography uses Plus Jakarta Sans with Geist as a fallback.
 
-## 📝 Usage
+## Deployment
 
-1. **View Profile**: See student information in a beautiful card layout
-2. **Edit Profile**: Click "Edit Profile" to modify any field
-3. **Save Changes**: Updates persist to `backend/data/student.json`
-4. **Validation**: Email format and required fields are validated
-5. **Toast Notifications**: Success/error feedback for all actions
-
-## 🎯 Key Features
-
-- **Single-page application** with smooth view transitions
-- **Form validation** with inline error messages
-- **Loading states** with skeleton placeholders
-- **Hover effects** on interactive elements
-- **Responsive design** that works on all devices
-- **Toast notifications** for user feedback
-
-## 📦 Scripts
-
-### Backend
-- `npm start` - Start production server
-- `npm run dev` - Start development server with nodemon
-
-### Frontend
-- `npm run dev` - Start Vite dev server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-
-## 🚢 Deployment
-
-The application is ready for deployment on platforms like:
-- **Vercel** (recommended for frontend)
-- **Railway** / **Render** (for backend)
-- **Netlify** (frontend alternative)
-
-## 📄 License
-
-MIT
-
-## 👨‍💻 Author
-
-Built with ❤️ using React, Node.js, and modern web technologies.
+The frontend can be deployed to Vercel or Netlify and the backend to Render or Railway. Deployment notes are in [DEPLOYMENT.md](DEPLOYMENT.md).
